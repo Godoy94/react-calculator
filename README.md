@@ -1,68 +1,79 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Calculadora
 
-## Available Scripts
+Calculadora moderna e responsiva construída com **React 18**, **TypeScript** e **Vite**. Evolução do projeto original em React 16 + Create React App, agora com histórico persistente, memória, atalhos de teclado, tema claro/escuro e interface em português (pt-BR).
 
-In the project directory, you can run:
+![Interface da Calculadora](docs/screenshot.png)
 
-### `npm start`
+## Funcionalidades
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **Operações básicas:** soma (+), subtração (−), multiplicação (×) e divisão (÷), com operações encadeadas.
+- **Decimais em pt-BR:** exibição com vírgula e separador de milhar com ponto; o teclado aceita tanto `,` quanto `.`.
+- **Porcentagem (%):** percentual simples ou relativo ao primeiro operando em somas e subtrações (ex.: `200 + 10%` = `220`).
+- **Inversão de sinal (±)**, **backspace (⌫)**, **limpar entrada (CE)** e **limpar tudo (AC)**.
+- **Divisão por zero** tratada com a mensagem "Não é possível dividir por zero".
+- **Memória:** MC, MR, M+ e M−, com indicador visual quando a memória é diferente de zero.
+- **Histórico de cálculos:** painel lateral com expressão e resultado formatado, salvo no `localStorage`; clique em um item para reutilizar o resultado e limpe o histórico com um botão.
+- **Atalhos de teclado:** `0–9`, `+`, `-`, `*`, `/`, `Enter`/`=`, `Backspace`, `Esc`, `Delete`, `%`, `.` e `,`.
+- **Tema claro/escuro** com preferência salva no `localStorage`.
+- **Acessibilidade:** rótulos ARIA em todos os botões, visor com `aria-live`, estados de foco visíveis e layout responsivo para desktop e celular.
 
-The page will reload if you make edits.<br>
-You will also see any lint errors in the console.
+## Tecnologias
 
-### `npm test`
+- [React 18](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/) (modo estrito)
+- [Vite](https://vitejs.dev/)
+- [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) + jsdom
+- [ESLint](https://eslint.org/)
+- GitHub Actions (CI)
 
-Launches the test runner in the interactive watch mode.<br>
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Estrutura de pastas
 
-### `npm run build`
+```text
+appCalculator/
+├── .github/workflows/ci.yml   # Pipeline de CI (lint, testes e build)
+├── docs/
+│   └── screenshot.png         # Captura de tela da aplicação
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── components/            # Display, Keypad, CalculatorButton, HistoryPanel, ThemeToggle, Calculator
+│   ├── hooks/                 # useCalculator, useKeyboard, useTheme, useLocalStorage
+│   ├── styles/                # Estilos globais e temas
+│   ├── test/                  # Configuração do ambiente de testes
+│   ├── types/                 # Tipos TypeScript da calculadora
+│   ├── utils/                 # Motor (reducer), formatação pt-BR, histórico, atalhos e storage
+│   ├── App.tsx
+│   └── main.tsx
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
 
-Builds the app for production to the `build` folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Como executar
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
+Pré-requisito: Node.js 20 ou superior.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+# Instalar dependências
+npm install
 
-### `npm run eject`
+# Servidor de desenvolvimento
+npm run dev
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+# Lint
+npm run lint
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# Testes
+npm test
 
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+# Build de produção
+npm run build
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+# Pré-visualizar o build
+npm run preview
+```
 
-## Learn More
+## Autor
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+Desenvolvido por [Gustavo Godoy](https://github.com/Godoy94).
